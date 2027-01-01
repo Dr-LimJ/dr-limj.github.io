@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Jaehyuk Lim (임재혁)</title>
-<meta name="claude:search" content="Academic homepage of a radar and wireless researcher. Shows a portrait, short biography, career, news, research fields with results and ongoing work, a publication list that can be filtered by topic, patents and awards. White typographic layout with tabs, an antenna beam that visitors can steer, and computed figures of beams, neural networks and circuits. Also called a researcher profile or personal site.">
+<meta name="claude:search" content="Academic homepage of a radar and wireless researcher. Shows a portrait, short biography, career, news, research fields with results and ongoing work, a publication list that can be filtered by topic, patents and awards. White typographic layout with tabs, a live picture of noise turning into a wave that visitors can steer, and computed figures of beams, neural networks and circuits. Also called a researcher profile or personal site.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="google-site-verification" content="N2DP7wRKx7nqFDzmvKU-WmucbD-Mq9OCt5zH4XHHfss">
 <meta name="description" content="Jaehyuk Lim (임재혁) is a senior researcher at ETRI working on intelligent radar and beamforming, integrated sensing and communication for 6G, and large models that know physics.">
@@ -41,15 +41,9 @@ h1 span{font-size:.5em;font-weight:500;letter-spacing:-.01em;color:var(--mut);ma
 .bio{margin-top:22px;font-size:17px;line-height:1.7;max-width:58ch}
 .ln{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:22px;font-size:15px}.ln>*{padding-block:8px}.ln span{color:var(--mut)}
 figure{margin:clamp(16px,2.6vw,28px) 0 0}
-#field{position:relative;height:clamp(200px,27vw,240px);margin-left:-14px;overflow:hidden;touch-action:pan-y}
-#field canvas{position:absolute;inset:0;width:100%;height:100%;-webkit-mask:linear-gradient(90deg,#000 80%,#0000),linear-gradient(#0000,#000 12%,#000 80%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#000 80%,#0000),linear-gradient(#0000,#000 12%,#000 80%,#0000);mask-composite:intersect}
-#field.still{background:url(images/fig/hero.webp) center/cover}#field.still>*{display:none!important}figcaption i{font-style:normal}.still+figcaption i{display:none}
-#field button{position:absolute;width:44px;height:44px;margin:-22px;padding:0;border:0;background:none;color:var(--ink);font:500 13px/1 inherit;font-family:inherit;cursor:grab;touch-action:none;display:grid;place-items:center}
-#field button::before,#field .tg::before{content:"";width:17px;height:17px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff 0 6%,#ff8d78 22%,#d8321b 58%,#7d1206);box-shadow:0 5px 7px -2px #0006}
-#field button:active{cursor:grabbing}#field button:hover::before{transform:scale(1.15)}
-#field button span{position:absolute;left:36px;top:11px}#field button span,#field .tg{white-space:nowrap;font-size:13px;line-height:22px;color:var(--ink)}
-#field button span,#field .tg b{padding:0 8px;border-radius:5px;background:color-mix(in srgb,var(--bg) 82%,transparent);font-weight:500}
-#field .tg{position:absolute;display:flex;align-items:center;gap:6px;transform:translate(-9px,-50%)}#field .tg::before{background:radial-gradient(circle at 34% 28%,#fff 0 6%,#8fc0ff 22%,#1f63e0 58%,#0a2a75)}
+#field{position:relative;height:clamp(176px,27vw,240px);overflow:hidden;touch-action:pan-y}
+#field canvas{position:absolute;inset:0;width:100%;height:100%}
+#field.still{background:url(images/fig/hero.webp) center/contain no-repeat}#field.still>*{display:none}.still+figcaption i{display:none}figcaption i{font-style:normal}
 figcaption{font-size:12.5px;line-height:1.6;text-wrap:pretty;color:var(--mut);padding-top:10px}
 section{padding-top:clamp(48px,8vw,92px)}
 h2{font-size:clamp(23px,3vw,28px);line-height:1.2;font-weight:650;letter-spacing:-.024em;margin-bottom:18px}
@@ -101,8 +95,8 @@ footer{margin-top:clamp(56px,9vw,110px);padding-block:26px 40px;color:var(--mut)
 </div>
 <img src="images/profile.jpg" width="184" height="230" alt="Portrait of Jaehyuk Lim">
 </div>
-<div class="w"><figure><div id="field" role="group" aria-label="Waves from a 16-element antenna array, with the main beam on a target and two directions cancelled"><canvas aria-hidden="true"></canvas><span class="tg"><b>Target</b></span><button type="button" id="j0" role="slider" aria-label="Interferer 1 angle" aria-valuemin="14" aria-valuemax="70"><span>Interferer</span></button><button type="button" id="j1" role="slider" aria-label="Interferer 2 angle" aria-valuemin="-70" aria-valuemax="-14"><span>Interferer</span></button></div>
-<figcaption>A 16-antenna beam that stays on the target and goes quiet toward each interferer.<i> Drag a circle to move one.</i></figcaption></figure></div>
+<div class="w"><figure><div id="field" role="img" aria-label="Grey, scattered beads enter a neural network from the left and leave it on the right as one smooth coloured wave"><canvas></canvas></div>
+<figcaption>Noise in, physics out.<i> Point at the wave and it gathers there.</i></figcaption></figure></div>
 <div class="w">
 <section><h2>Research</h2><ul class="fld">
 <li><h3><a href="#interference">Intelligent radar and beamforming</a></h3><div><p>Arrays that learn to hear their target while others try to drown it out.</p><p class="m"><a href="#interference-ongoing">Ongoing</a> Nulls that follow moving and multiple interferers, prototype measurement and online learning.</p></div></li>
@@ -186,63 +180,54 @@ footer{margin-top:clamp(56px,9vw,110px);padding-block:26px 40px;color:var(--mut)
 <footer><div class="w"><div>© 2027 Jaehyuk Lim. Page structure inspired by <a href="https://kimin-yun.github.io/">Kimin Yun</a> and <a href="https://jonbarron.info/">Jon Barron</a>.</div></div></footer>
 <script>
 {
-const box=document.getElementById('field'),cv=box.querySelector('canvas'),btn=[0,1].map(i=>document.getElementById('j'+i)),tg=box.querySelector('.tg'),rad=Math.PI/180,N=16,jam=[23,-27];
-const gl=cv.getContext('webgl2',{antialias:true,alpha:true,premultipliedAlpha:true});
+// Noise comes in from the left, runs through a network and leaves as a wave. The wave is the plain sum of eight sources, timed so that they meet where the visitor points.
+const box=document.getElementById('field'),cv=box.querySelector('canvas'),gl=cv.getContext('webgl2',{antialias:true,alpha:true,premultipliedAlpha:true});
 if(!gl)box.classList.add('still');else{
-const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,'#version 300 es\nprecision highp float;'+s);gl.compileShader(o);return o};
-const prog=(v,f,tf)=>{const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,v));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,f));if(tf)gl.transformFeedbackVaryings(p,tf,gl.INTERLEAVED_ATTRIBS);gl.bindAttribLocation(p,0,'p');gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))console.error(gl.getProgramInfoLog(p),gl.getShaderInfoLog(gl.getAttachedShaders(p)[0]),gl.getShaderInfoLog(gl.getAttachedShaders(p)[1]));const u={};for(let i=0,n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);i<n;i++){const k=gl.getActiveUniform(p,i).name;u[k]=gl.getUniformLocation(p,k)}return{p,u}};
-// 1. sum of sixteen waves at every point of the sheet, once per change   2. the lit sheet   3. the antenna board
-const A=prog(`in vec2 p;uniform vec2 w[16];uniform float ref;out vec2 c,cx,cy;
-vec2 fld(vec2 q){vec2 s=vec2(0);for(int i=0;i<16;i++){float r=length(q-vec2(0,(float(i)-7.5)*.5)),f=-6.2831853*r;vec2 e=vec2(cos(f),sin(f))/sqrt(max(r,.35));s+=vec2(w[i].x*e.x-w[i].y*e.y,w[i].x*e.y+w[i].y*e.x);}
-float a=length(s)+1e-9,g=max(0.,1.+20.*log(a*sqrt(max(length(q),2.))/ref)/2.302585/36.);return s/a*min(1.08,pow(g,1.55));}
-void main(){const float h=.03;c=fld(p);cx=(fld(p+vec2(h,0))-c)/h;cy=(fld(p+vec2(0,h))-c)/h;}`,'void main(){}',['c','cx','cy']);
-const turbo=`vec3 turbo(float x){x=clamp(x,0.,1.);vec4 a=vec4(1,x,x*x,x*x*x);vec2 b=a.zw*a.z;return clamp(vec3(dot(a,vec4(.13572138,4.6153926,-42.66032258,132.13108234))+dot(b,vec2(-152.94239396,59.28637943)),dot(a,vec4(.09140261,2.19418839,4.84296658,-14.18503333))+dot(b,vec2(4.27729857,2.82956604)),dot(a,vec4(.1066733,12.64194608,-60.58204836,110.36276771))+dot(b,vec2(-89.90310912,27.34824973))),0.,1.);}
-float env(vec3 r){return .55+.45*smoothstep(-.2,1.,r.z)+.9*smoothstep(.86,.985,dot(r,normalize(vec3(-.35,.75,.62))))+.35*smoothstep(.8,.97,dot(r,normalize(vec3(.7,.35,.55))));}`;
-const B=prog(`in vec2 p;in vec2 c,cx,cy;uniform mat4 m;uniform vec2 u;uniform float a;out vec3 n,q;out float e;void main(){n=vec3(-a*dot(cx,u),-a*dot(cy,u),1);e=length(c);q=vec3(p,a*dot(c,u));gl_Position=m*vec4(q,1);}`,
-`in vec3 n,q;in float e;uniform vec3 eye,base,lim;uniform float dark;out vec4 o;${turbo}
-void main(){vec3 N=normalize(n),V=normalize(eye-q),R=reflect(-V,N);float k=smoothstep(.02,.34,e),d=max(0.,dot(N,normalize(vec3(-.45,.5,.8)))),fr=.04+.55*pow(1.-max(0.,dot(N,V)),4.);
-vec3 al=mix(base,pow(turbo(.07+.84*e),vec3(1.9)),k);vec3 col=al*(.2+1.02*d)+env(R)*fr*mix(.55,.42,dark)+vec3(.55)*pow(max(0.,dot(R,normalize(vec3(-.45,.5,.8)))),70.)*(.25+.75*k);
-float f=smoothstep(0.,7.,lim.x-q.x)*smoothstep(0.,6.,q.y+lim.y)*smoothstep(0.,7.,lim.z-q.y)*smoothstep(-.1,1.2,q.x);col=pow(clamp(col,0.,1.),vec3(1./2.2));f*=mix(.0,1.,smoothstep(0.,.12,e)*.75+.25);o=vec4(col*f,f);}`);
-const C=prog(`in vec3 p;in vec3 nn,cc;uniform mat4 m;out vec3 n,c,q;void main(){n=nn;c=cc;q=p;gl_Position=m*vec4(p,1);}`,`in vec3 n,c,q;uniform vec3 eye;out vec4 o;${turbo}
-void main(){vec3 N=normalize(n),V=normalize(eye-q),R=reflect(-V,N);float d=max(0.,dot(N,normalize(vec3(.5,-.45,.75))));vec3 k=c*(.42+.8*d)+env(R)*.07+c*pow(max(0.,dot(R,normalize(vec3(.4,-.3,.85)))),12.)*.8;o=vec4(pow(clamp(k,0.,1.),vec3(1./2.2)),1);}`);
-const buf=(t,d,u)=>{const b=gl.createBuffer();gl.bindBuffer(t,b);gl.bufferData(t,d,u||gl.STATIC_DRAW);return b};
-let g=null,vaoA,vaoB,tfb,tf,bp,bi;
-const solid=[];{const add=(x0,x1,y0,y1,z0,z1,c)=>{const P=[[x0,y0,z0],[x1,y0,z0],[x1,y1,z0],[x0,y1,z0],[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]];for(const[a,b,d,e,n]of[[0,3,2,1,[0,0,-1]],[4,5,6,7,[0,0,1]],[0,1,5,4,[0,-1,0]],[1,2,6,5,[1,0,0]],[2,3,7,6,[0,1,0]],[3,0,4,7,[-1,0,0]]])for(const i of[a,b,d,a,d,e])solid.push(...P[i],...n,...c)};
-add(-.42,-.22,-4.35,4.35,.05,1.75,[.02,.13,.085]);add(-.62,-.42,-4.2,4.2,.15,1.6,[.3,.33,.38]);for(let i=0;i<N;i++){const y=(i-7.5)*.5;add(-.22,-.15,y-.17,y+.17,.55,1.25,[.95,.6,.2])}for(const y of[-3.4,3.4])add(-.75,-.1,y-.14,y+.14,-.1,.12,[.25,.28,.33])}
-const vaoC=gl.createVertexArray();gl.bindVertexArray(vaoC);buf(gl.ARRAY_BUFFER,new Float32Array(solid));[['p',0],['nn',12],['cc',24]].forEach(([k,o])=>{const l=gl.getAttribLocation(C.p,k);if(l>=0){gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,3,gl.FLOAT,false,36,o)}});gl.bindVertexArray(null);
-const sub=(a,b)=>a.map((x,i)=>x-b[i]),dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],nz=a=>{const l=Math.hypot(...a);return a.map(x=>x/l)};
-function cam(W,H,ox){const el=34*rad,az=14*rad,lam=Math.max(13,Math.min(19,W/44)),D=52,at=[0,0,0],eye=[Math.sin(az)*Math.cos(el)*D,-Math.cos(az)*Math.cos(el)*D,Math.sin(el)*D],f=nz(sub(at,eye)),s=nz(cr(f,[0,0,1])),u=cr(s,f),F=lam*D;
-// pinhole camera whose axis meets the board; the board is then shifted to the left edge of the text
-const px=ox+lam*1.2,py=H*.5,n=8,fa=170,X=(r,k,o)=>[2*F/k*r[0],2*F/k*r[1],2*F/k*r[2],-2*F/k*dt(r,eye)],row0=X(s,W),row1=X(u,H),w=[f[0],f[1],f[2],-dt(f,eye)],cx=2*px/W-1,cy=1-2*py/H,a=(fa+n)/(fa-n),b=-2*fa*n/(fa-n),M=[row0.map((v,i)=>v+cx*w[i]),row1.map((v,i)=>v+cy*w[i]),w.map((v,i)=>a*v+(i===3?b:0)),w],m=new Float32Array(16);M.forEach((r,i)=>r.forEach((v,j)=>m[j*4+i]=v));
-const to=(x,y,z)=>{const q=M.map(r=>r[0]*x+r[1]*y+r[2]*z+r[3]);return[(q[0]/q[3]+1)*W/2,(1-q[1]/q[3])*H/2]};
-const from=(X,Y)=>{const a=(X-px)/F,b=(py-Y)/F,d=[0,1,2].map(i=>f[i]+s[i]*a+u[i]*b),t=-eye[2]/d[2];return[eye[0]+d[0]*t,eye[1]+d[1]*t]};return{m,eye,to,from,lam}}
+const LX=[-4.9,-2,.9,3.8],nodes=[];
+const grid=(l,ny,nz,sy,sz)=>{for(let k=0;k<nz;k++)for(let j=0;j<ny;j++)nodes.push([LX[l],(j-(ny-1)/2)*sy+(nz>1&&k%2?.5*sy*.5:-.25*sy*(nz>1)),(k-(nz-1)/2)*sz])};
+const at=[0];grid(0,4,3,1.5,1.75);at.push(nodes.length);grid(1,4,4,1.5,1.4);at.push(nodes.length);grid(2,5,2,1.45,1.7);at.push(nodes.length);grid(3,8,1,1.05,0);at.push(nodes.length);
+const NN=nodes.length,G=`#version 300 es
+precision highp float;precision highp int;
+uniform mat4 m;uniform vec4 v;uniform float t;uniform vec3 nd[${NN}];uniform vec3 fo;uniform vec2 xr;
+const float L0=${LX[0].toFixed(2)},L3=${LX[3].toFixed(2)},SG=2.9,K=6.2831853/1.75;
+vec3 turbo(float x){x=clamp(x,0.,1.);vec4 a=vec4(1,x,x*x,x*x*x);vec2 b=a.zw*a.z;return clamp(vec3(dot(a,vec4(.13572138,4.6153926,-42.66032258,132.13108234))+dot(b,vec2(-152.94239396,59.28637943)),dot(a,vec4(.09140261,2.19418839,4.84296658,-14.18503333))+dot(b,vec2(4.27729857,2.82956604)),dot(a,vec4(.1066733,12.64194608,-60.58204836,110.36276771))+dot(b,vec2(-89.90310912,27.34824973))),0.,1.);}
+float act(int i){float f=float(i);return .5+.4*sin(f*2.399+t*(.55+.25*sin(f*1.7)))*(.75+.25*sin(f*.9+t*.31));}
+float wave(vec2 p){float s=0.,n=0.;for(int j=${at[3]};j<${NN};j++){float r=length(p-nd[j].xy),R=length(fo.xy-nd[j].xy);s+=cos(K*(r-R)-t*2.6)/sqrt(r+.5);n+=1./sqrt(R+.5);}s/=n;return sign(s)*pow(abs(s),.72);}
+`;
+const P=(a,b)=>{const p=gl.createProgram();for(const[y,s]of[[gl.VERTEX_SHADER,a],[gl.FRAGMENT_SHADER,b]]){const o=gl.createShader(y);gl.shaderSource(o,G+s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));gl.attachShader(p,o)}gl.bindAttribLocation(p,0,'a');gl.bindAttribLocation(p,1,'n');gl.linkProgram(p);return{p,u:k=>gl.getUniformLocation(p,k)}};
+const ball=`in vec3 c;in float rp;out vec4 o;void main(){vec2 q=gl_PointCoord*2.-1.;q.y=-q.y;float d=length(q),al=clamp((1.-d)*rp*.5+.5,0.,1.);if(al<.04)discard;vec3 N=vec3(q,sqrt(max(0.,1.-d*d)));
+float l=max(0.,dot(N,normalize(vec3(-.45,.7,.6)))),s=pow(max(0.,dot(reflect(vec3(0,0,-1),N),normalize(vec3(-.45,.75,.6)))),26.);vec3 k=pow(c,vec3(2.2))*(.42+.82*l)+s*.5+.1*pow(1.-N.z,3.);o=vec4(pow(clamp(k,0.,1.),vec3(1./2.2))*al,al);}`;
+const A=P(`in vec4 a,n;out vec3 c;out float rp;
+void main(){float x=mix(xr.x,xr.y,fract(a.x+t*.034)),y=a.y*4.7,r=.098;vec3 q,w;float h=a.z,g=a.w;
+ivec4 i=ivec4(n);
+if(x<L0){vec3 e=vec3(sin(t*.9*(.5+h)+g*40.),sin(t*.8*(.5+g)+h*50.),sin(t*.7*(.5+h)+g*70.+h*30.));
+ vec3 z=vec3(x+(g-.5)*1.1,y*.9+.9*e.x,(h-.5)*(5.2-1.6*abs(a.y))+.8*e.y)+.35*e.zxy;float k=clamp((x-L0+5.4)/5.4,0.,1.);k=k*k*(1.6-.6*k);q=mix(z,nd[i.x],k);float j=fract(g*7.+h*3.);c=mix(mix(vec3(.4,.44,.52)+.5*fract(h*9.+g),turbo(.08+.84*fract(j*37.)),.07+.9*step(.9,j)),turbo(act(i.x)),smoothstep(.35,.95,k));r*=mix(.35+1.5*g*g,.8,k)*smoothstep(1.,.985,k);}
+else if(x<L3){float f=(x-L0)/SG;int s=int(min(f,2.));f-=float(s);int u=i[s],b=i[s+1];q=mix(nd[u],nd[b],f)+vec3(0,g-.5,h-.5)*.07*sin(3.1416*f);c=turbo(mix(act(u),act(b),smoothstep(.2,.8,f)));r*=.78*smoothstep(0.,.09,f)*smoothstep(1.,.91,f);}
+else{float k=smoothstep(0.,1.,(x-L3)/2.6);vec2 p=vec2(x,mix(nd[i.w].y,y,k));float s=wave(p);q=vec3(p,s*1.15*smoothstep(0.,1.,(x-L3)/1.6));c=mix(turbo(act(i.w)),turbo(.5+.44*s),smoothstep(.1,.8,k));r*=(1.+.18*s*k)*smoothstep(0.,.3,x-L3);}
+gl_Position=m*vec4(q,1);vec2 z=abs(gl_Position.xy/gl_Position.w);float e=smoothstep(.4+2.6*h*(1.-step(L0,x)),2.6+4.*h*(1.-step(L0,x)),x-xr.x)*smoothstep(0.,3.4,xr.y-x)*smoothstep(1.,.86,z.x)*smoothstep(1.,.8,z.y);r*=e;gl_PointSize=max(0.,2.*r*v.x/gl_Position.w);rp=.5*gl_PointSize;if(e<.02)gl_Position=vec4(9,9,9,1);}`,ball);
+const B=P(`in vec4 a;out vec3 c;out float rp;void main(){int i=int(a.x);float k=act(i);c=turbo(k);gl_Position=m*vec4(nd[i],1);gl_PointSize=2.*(.3+.14*k)*v.x/gl_Position.w;rp=.5*gl_PointSize;}`,ball);
+const C=P(`in vec4 a;out vec3 c;void main(){int i=int(a.x);c=turbo(act(i));gl_Position=m*vec4(nd[i],1);}`,`in vec3 c;out vec4 o;void main(){o=vec4(c,1)*.16;}`);
+// beads on a regular sheet: 52 rows from the back to the front; every bead also has its own way through the network
+let sd=7;const rnd=()=>{sd=(sd*16807)%2147483647;return sd/2147483647},from3=nodes.map((p,i)=>{const l=at.findIndex((a,k)=>i>=a&&i<at[k+1]);if(!l)return[];return Array.from({length:at[l]-at[l-1]},(_,k)=>at[l-1]+k).map(k=>[Math.hypot(nodes[k][1]-p[1],.8*(nodes[k][2]-p[2]))+rnd()*2.6,k]).sort((a,b)=>a[0]-b[0]).slice(0,l===3?2:3).map(a=>a[1])}),via=i=>from3[i][Math.floor(rnd()*from3[i].length)];
+const vao=(d,w)=>{const o=gl.createVertexArray();gl.bindVertexArray(o);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(d),gl.STATIC_DRAW);for(let i=0;i<w;i++){gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,4,gl.FLOAT,false,w*16,i*16)}gl.bindVertexArray(null);return{o,n:d.length/4/w}};
+const R=52,Q=184,D=[];for(let r=0;r<R;r++){const y=1-2*(r+.5)/R;let j=at[3],b=9;for(let k=at[3];k<at[4];k++){const d=Math.abs(nodes[k][1]/4.2-y);if(d<b){b=d;j=k}}for(let c=0;c<Q;c++){const k=via(j),i=via(k);D.push((c+(r%2)*.5)/Q,y,rnd(),rnd(),via(i),i,k,j)}}
+const beads=vao(D,2),order=nodes.map((_,i)=>i).sort((a,b)=>nodes[b][1]-nodes[a][1]),balls=vao(order.flatMap(i=>[i,0,0,0]),1),E=[];for(let l=0;l<3;l++)for(let i=at[l];i<at[l+1];i++)for(let j=at[l+1];j<at[l+2];j++)E.push(i,0,0,0,j,0,0,0);const wires=vao(E,1);
+const rad=Math.PI/180,dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];let g=null,T=+box.dataset.t||40,aim=null,fo=[11,0];
 function size(){const W=box.clientWidth,H=box.clientHeight;if(!W)return;const q=Math.min(2,devicePixelRatio||1);cv.width=Math.round(W*q);cv.height=Math.round(H*q);
-const inner=document.querySelector('#home .w'),ox=inner.getBoundingClientRect().left-box.getBoundingClientRect().left+parseFloat(getComputedStyle(inner).paddingLeft),c=cam(W,H,ox),xm=Math.min(60,c.from(W+30,H*.5)[0]+3),y0=-Math.min(20,-c.from(ox+60,H+20)[1]),y1=Math.min(32,c.from(ox+60,-10)[1]),den=W<700?9:12,nx=Math.round((xm)*den),ny=Math.round((y1-y0)*den),P=new Float32Array(nx*ny*2),I=new Uint32Array((nx-1)*(ny-1)*6);
-for(let j=0,k=0;j<ny;j++)for(let i=0;i<nx;i++){P[k++]=.02+i/(nx-1)*xm;P[k++]=y1+(y0-y1)*j/(ny-1)}for(let j=0,k=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){const a=j*nx+i;I[k++]=a;I[k++]=a+1;I[k++]=a+nx;I[k++]=a+1;I[k++]=a+nx+1;I[k++]=a+nx}
-if(g){gl.deleteBuffer(bp);gl.deleteBuffer(bi);gl.deleteBuffer(tfb);gl.deleteVertexArray(vaoA);gl.deleteVertexArray(vaoB);gl.deleteTransformFeedback(tf)}
-vaoA=gl.createVertexArray();gl.bindVertexArray(vaoA);bp=buf(gl.ARRAY_BUFFER,P);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
-gl.bindVertexArray(null);tfb=buf(gl.ARRAY_BUFFER,nx*ny*24,gl.DYNAMIC_COPY);gl.bindBuffer(gl.ARRAY_BUFFER,null);tf=gl.createTransformFeedback();gl.bindTransformFeedback(gl.TRANSFORM_FEEDBACK,tf);gl.bindBufferBase(gl.TRANSFORM_FEEDBACK_BUFFER,0,tfb);gl.bindTransformFeedback(gl.TRANSFORM_FEEDBACK,null);gl.bindBufferBase(gl.TRANSFORM_FEEDBACK_BUFFER,0,null);
-vaoB=gl.createVertexArray();gl.bindVertexArray(vaoB);gl.bindBuffer(gl.ARRAY_BUFFER,bp);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ARRAY_BUFFER,tfb);['c','cx','cy'].forEach((k,i)=>{const l=gl.getAttribLocation(B.p,k);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,24,i*8)});bi=buf(gl.ELEMENT_ARRAY_BUFFER,I);gl.bindVertexArray(null);gl.bindBuffer(gl.ARRAY_BUFFER,null);
-g={W,H,ox,c,n:nx*ny,ni:I.length,lim:[xm,-y0,y1]};solve()}
-// where the line towards each interferer leaves the picture
-const reach=t=>{let r=6;for(;r<46;r+=.5){const[x,y]=g.c.to(r*Math.cos(t),r*Math.sin(t),0);if(x>g.W-(g.W<700?92:110)||y<22||y>g.H-24)break}return r-.5};
-function solve(){const pos=jam.map(j=>{const t=j*rad,r=reach(t);return[r*Math.cos(t),r*Math.sin(t),t,r]}),sv=(x,y)=>Array.from({length:N},(_,i)=>{const r=Math.hypot(x,y-(i-7.5)*.5),f=2*Math.PI*r,a=1/Math.sqrt(r);return[a*Math.cos(f),a*Math.sin(f)]}),ip=(u,v)=>u.reduce((s,[a,b],i)=>[s[0]+a*v[i][0]+b*v[i][1],s[1]+a*v[i][1]-b*v[i][0]],[0,0]),cut=(v,b,k)=>v.map(([x,y],i)=>[x-k[0]*b[i][0]+k[1]*b[i][1],y-k[0]*b[i][1]-k[1]*b[i][0]]);
-const S=[];for(const[,,t,r]of pos)for(const[k,d]of[[1,0],[.62,0],[1,2.2*rad],[1,-2.2*rad]]){let v=sv(r*k*Math.cos(t+d),r*k*Math.sin(t+d));for(const b of S)v=cut(v,b,ip(b,v));const m=Math.sqrt(ip(v,v)[0]);if(m>1e-3)S.push(v.map(([x,y])=>[x/m,y/m]))}
-let w=Array.from({length:N},(_,i)=>[.45+.55*Math.cos((i-7.5)/8*Math.PI/2),0]);for(const b of S)w=cut(w,b,ip(b,w));const R=34,v=sv(R,0),z=ip(v,w),ref=Math.hypot(...z)*Math.sqrt(R);
-gl.useProgram(A.p);gl.uniform2fv(A.u['w[0]'],new Float32Array(w.flat()));gl.uniform1f(A.u.ref,ref*1.12);gl.enable(gl.RASTERIZER_DISCARD);gl.bindVertexArray(vaoA);gl.bindTransformFeedback(gl.TRANSFORM_FEEDBACK,tf);gl.beginTransformFeedback(gl.POINTS);gl.drawArrays(gl.POINTS,0,g.n);gl.endTransformFeedback();gl.bindTransformFeedback(gl.TRANSFORM_FEEDBACK,null);gl.disable(gl.RASTERIZER_DISCARD);
-btn.forEach((b,i)=>{const[x,y]=g.c.to(pos[i][0],pos[i][1],.5);b.style.left=x+'px';b.style.top=y+'px';b.setAttribute('aria-valuenow',Math.round(jam[i]));b.setAttribute('aria-valuetext',Math.round(jam[i])+' degrees')});const q=g.c.to(reach(0)-.5,0,.5);tg.style.left=q[0]+'px';tg.style.top=q[1]+'px';paint()}
-let T=0;function paint(){const d=getComputedStyle(box).getPropertyValue('--dk').trim()==='1'||matchMedia('(prefers-color-scheme:dark)').matches&&document.documentElement.dataset.theme!=='light'||document.documentElement.dataset.theme==='dark';
-gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
-gl.useProgram(C.p);gl.uniformMatrix4fv(C.u.m,false,g.c.m);gl.uniform3fv(C.u.eye,g.c.eye);gl.bindVertexArray(vaoC);gl.drawArrays(gl.TRIANGLES,0,solid.length/9);
-gl.useProgram(B.p);gl.uniformMatrix4fv(B.u.m,false,g.c.m);gl.uniform3fv(B.u.eye,g.c.eye);gl.uniform2f(B.u.u,Math.cos(T),Math.sin(T));gl.uniform1f(B.u.a,.21);gl.uniform3fv(B.u.base,d?[.03,.045,.07]:[.72,.79,.88]);gl.uniform3fv(B.u.lim,g.lim);gl.uniform1f(B.u.dark,d?1:0);gl.bindVertexArray(vaoB);gl.drawElements(gl.TRIANGLES,g.ni,gl.UNSIGNED_INT,0);gl.bindVertexArray(null)}
-const set=(i,t)=>{jam[i]=i?Math.max(-70,Math.min(-14,t)):Math.min(70,Math.max(14,t));if(g)solve()};
-btn.forEach((b,i)=>{let on=false;b.addEventListener('pointerdown',e=>{on=true;b.setPointerCapture(e.pointerId)});b.addEventListener('pointermove',e=>{if(!on)return;const r=box.getBoundingClientRect(),[x,y]=g.c.from(e.clientX-r.left,e.clientY-r.top);set(i,Math.atan2(y,Math.max(.5,x))/rad)});for(const n of['pointerup','pointercancel'])b.addEventListener(n,()=>on=false);
-b.addEventListener('keydown',e=>{const k={ArrowLeft:-2,ArrowDown:-2,ArrowRight:2,ArrowUp:2}[e.key];if(k){e.preventDefault();set(i,jam[i]+k)}})});
-const ro=new ResizeObserver(()=>{if(!g||box.clientWidth!==g.W||box.clientHeight!==g.H)size()});ro.observe(box);size();
-// the waves move only while the picture is on screen, and not at all for people who ask for less motion
-let see=false,last=0;const calm=matchMedia('(prefers-reduced-motion:reduce)'),tick=t=>{if(!see||calm.matches)return;if(t-last>30){T=(T+Math.min(60,t-last)*.0034)%(2*Math.PI);last=t;if(g)paint()}requestAnimationFrame(tick)};
+const s=Math.max(13.5,Math.min(26,W/33)),el=25*rad,az=-7*rad,Z=70,eye=[Math.sin(az)*Math.cos(el)*Z,-Math.cos(az)*Math.cos(el)*Z,Math.sin(el)*Z],f=eye.map(x=>-x/Z),S=[Math.cos(az),Math.sin(az),0],U=[S[1]*f[2]-S[2]*f[1],S[2]*f[0]-S[0]*f[2],S[0]*f[1]-S[1]*f[0]],F=s*Z,hw=W/s/2,c0=W<600?1.2:.4,o=[S,U,f].map(r=>-dt(r,eye)-dt(r,[c0,0,0]));
+const n=8,fa=160,M=[[...S.map(x=>x*2*F/W),o[0]*2*F/W],[...U.map(x=>x*2*F/H),o[1]*2*F/H],[...f.map(x=>x*(fa+n)/(fa-n)),o[2]*(fa+n)/(fa-n)-2*fa*n/(fa-n)],[...f,o[2]]],m=new Float32Array(16);M.forEach((r,i)=>r.forEach((x,j)=>m[j*4+i]=x));
+const from=(X,Y)=>{const a=(X-W/2)/F,b=(H/2-Y)/F,d=[0,1,2].map(i=>f[i]+S[i]*a+U[i]*b),k=-eye[2]/d[2];return[eye[0]+d[0]*k+c0,eye[1]+d[1]*k]};
+g={W,H,m,F:F*q,xr:[c0-hw/Math.cos(az)-.6,c0+hw/Math.cos(az)+.9],from};paint()}
+function paint(){gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);const nd=new Float32Array(nodes.flat());
+for(const[p,b,y,z]of[[C,wires,gl.LINES,false],[B,balls,gl.POINTS,true],[A,beads,gl.POINTS,true]]){gl.useProgram(p.p);gl.depthMask(z);gl.uniformMatrix4fv(p.u('m'),false,g.m);gl.uniform4f(p.u('v'),g.F,0,0,0);gl.uniform1f(p.u('t'),T);gl.uniform3fv(p.u('nd'),nd);gl.uniform3f(p.u('fo'),fo[0],fo[1],0);gl.uniform2f(p.u('xr'),...g.xr);gl.bindVertexArray(b.o);gl.drawArrays(y,0,b.n)}gl.bindVertexArray(null);gl.depthMask(true)}
+// the wave gathers where the visitor points; left alone, the meeting point wanders
+const steer=s=>{const e=g.xr[1]-2.6,a=aim||[(L3+e)/2+1+(e-L3)*.24*Math.sin(T*.23),2.6*Math.sin(T*.37)];const k=1-Math.exp(-s*(aim?4:1.2));fo=fo.map((x,i)=>x+(a[i]-x)*k)},L3=LX[3]+2.4;
+const point=e=>{const r=box.getBoundingClientRect(),[x,y]=g.from(e.clientX-r.left,e.clientY-r.top);aim=[Math.max(L3,Math.min(g.xr[1]-2,x)),Math.max(-4.2,Math.min(4.2,y))];if(calm.matches){fo=aim;paint()}};
+const calm=matchMedia('(prefers-reduced-motion:reduce)');box.addEventListener('pointermove',point);box.addEventListener('pointerdown',point);box.addEventListener('pointerleave',()=>aim=null);
+new ResizeObserver(()=>{if(!g||box.clientWidth!==g.W||box.clientHeight!==g.H)size()}).observe(box);size();
+let see=false,last=0;const tick=n=>{if(!see||calm.matches)return;const s=Math.min(.06,(n-last)/1000);last=n;if(g&&s>0){T+=s;steer(s);paint()}requestAnimationFrame(tick)};
 new IntersectionObserver(([e])=>{const v=e.isIntersecting;if(v&&!see){see=true;last=performance.now();requestAnimationFrame(tick)}see=v}).observe(box);
-matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>g&&paint());new MutationObserver(()=>g&&paint()).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']})}
+box.step=s=>{for(let i=0;i<s*30;i++){T+=1/30;steer(1/30)}paint()}}
 }
 {
 const views=[...document.querySelectorAll('.v')],nav=document.querySelector('nav'),bar=nav.querySelector('.w'),row2=nav.querySelector('.sub');let cur=null;
