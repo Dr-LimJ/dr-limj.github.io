@@ -21,7 +21,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.65 "Pretenda
 a{color:inherit;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);text-decoration-thickness:1px;text-underline-offset:4px}a:hover{color:var(--acc);text-decoration-color:currentColor}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:2px}
 h1,h2,h3,h4,p,ul{margin:0;padding:0}ul{list-style:none}
-.w{max-width:960px;margin:auto;padding-inline:max(5vw,20px)}
+.w{max-width:960px;margin:auto;padding-inline:clamp(20px,5vw,64px)}
 nav{position:sticky;top:0;z-index:2;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
 nav .w{display:flex;gap:4px 24px;overflow-x:auto;scrollbar-width:none}
 nav a{flex:none;color:var(--mut);text-decoration:none;padding:16px 0;font-size:15px}nav a:hover{color:var(--ink)}nav a[aria-current]{color:var(--ink);font-weight:600;box-shadow:inset 0 -2px var(--ink)}
@@ -40,9 +40,9 @@ h1 span{font-size:.5em;font-weight:500;letter-spacing:-.01em;color:var(--mut);ma
 .role{margin-top:14px;font-size:17px;font-weight:550}.lab{color:var(--mut);font-size:15px}
 .bio{margin-top:22px;font-size:17px;line-height:1.7;max-width:58ch}
 .ln{display:flex;flex-wrap:wrap;gap:6px 24px;margin-top:22px;font-size:15px}.ln>*{padding-block:8px}.ln span{color:var(--mut)}
-figure{margin:clamp(20px,4vw,44px) 0 0}
-#field{position:relative;height:clamp(300px,34vw,460px);overflow:hidden;touch-action:pan-y}
-#field canvas{position:absolute;inset:0;width:100%;height:100%}
+figure{margin:clamp(16px,2.6vw,28px) 0 0}
+#field{position:relative;height:clamp(200px,27vw,240px);margin-left:-14px;overflow:hidden;touch-action:pan-y}
+#field canvas{position:absolute;inset:0;width:100%;height:100%;-webkit-mask:linear-gradient(90deg,#000 80%,#0000),linear-gradient(#0000,#000 12%,#000 80%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#000 80%,#0000),linear-gradient(#0000,#000 12%,#000 80%,#0000);mask-composite:intersect}
 #field.still{background:url(images/fig/hero.webp) center/cover}#field.still>*{display:none!important}figcaption i{font-style:normal}.still+figcaption i{display:none}
 #field button{position:absolute;width:44px;height:44px;margin:-22px;padding:0;border:0;background:none;color:var(--ink);font:500 13px/1 inherit;font-family:inherit;cursor:grab;touch-action:none;display:grid;place-items:center}
 #field button::before,#field .tg::before{content:"";width:17px;height:17px;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff 0 6%,#ff8d78 22%,#d8321b 58%,#7d1206);box-shadow:0 5px 7px -2px #0006}
@@ -101,8 +101,8 @@ footer{margin-top:clamp(56px,9vw,110px);padding-block:26px 40px;color:var(--mut)
 </div>
 <img src="images/profile.jpg" width="184" height="230" alt="Portrait of Jaehyuk Lim">
 </div>
-<figure><div id="field" role="group" aria-label="Waves from a 16-element antenna array, with the main beam on a target and two directions cancelled"><canvas aria-hidden="true"></canvas><span class="tg"><b>Target</b></span><button type="button" id="j0" role="slider" aria-label="Interferer 1 angle" aria-valuemin="14" aria-valuemax="70"><span>Interferer</span></button><button type="button" id="j1" role="slider" aria-label="Interferer 2 angle" aria-valuemin="-70" aria-valuemax="-14"><span>Interferer</span></button></div>
-<figcaption class="w">A 16-antenna beam that stays on the target and goes quiet toward each interferer.<i> Drag a circle to move one.</i></figcaption></figure>
+<div class="w"><figure><div id="field" role="group" aria-label="Waves from a 16-element antenna array, with the main beam on a target and two directions cancelled"><canvas aria-hidden="true"></canvas><span class="tg"><b>Target</b></span><button type="button" id="j0" role="slider" aria-label="Interferer 1 angle" aria-valuemin="14" aria-valuemax="70"><span>Interferer</span></button><button type="button" id="j1" role="slider" aria-label="Interferer 2 angle" aria-valuemin="-70" aria-valuemax="-14"><span>Interferer</span></button></div>
+<figcaption>A 16-antenna beam that stays on the target and goes quiet toward each interferer.<i> Drag a circle to move one.</i></figcaption></figure></div>
 <div class="w">
 <section><h2>Research</h2><ul class="fld">
 <li><h3><a href="#interference">Intelligent radar and beamforming</a></h3><div><p>Arrays that learn to hear their target while others try to drown it out.</p><p class="m"><a href="#interference-ongoing">Ongoing</a> Nulls that follow moving and multiple interferers, prototype measurement and online learning.</p></div></li>
@@ -211,7 +211,7 @@ const solid=[];{const add=(x0,x1,y0,y1,z0,z1,c)=>{const P=[[x0,y0,z0],[x1,y0,z0]
 add(-.42,-.22,-4.35,4.35,.05,1.75,[.02,.13,.085]);add(-.62,-.42,-4.2,4.2,.15,1.6,[.3,.33,.38]);for(let i=0;i<N;i++){const y=(i-7.5)*.5;add(-.22,-.15,y-.17,y+.17,.55,1.25,[.95,.6,.2])}for(const y of[-3.4,3.4])add(-.75,-.1,y-.14,y+.14,-.1,.12,[.25,.28,.33])}
 const vaoC=gl.createVertexArray();gl.bindVertexArray(vaoC);buf(gl.ARRAY_BUFFER,new Float32Array(solid));[['p',0],['nn',12],['cc',24]].forEach(([k,o])=>{const l=gl.getAttribLocation(C.p,k);if(l>=0){gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,3,gl.FLOAT,false,36,o)}});gl.bindVertexArray(null);
 const sub=(a,b)=>a.map((x,i)=>x-b[i]),dt=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cr=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],nz=a=>{const l=Math.hypot(...a);return a.map(x=>x/l)};
-function cam(W,H,ox){const el=34*rad,az=14*rad,lam=Math.max(15,Math.min(32,W/40)),D=52,at=[0,0,0],eye=[Math.sin(az)*Math.cos(el)*D,-Math.cos(az)*Math.cos(el)*D,Math.sin(el)*D],f=nz(sub(at,eye)),s=nz(cr(f,[0,0,1])),u=cr(s,f),F=lam*D;
+function cam(W,H,ox){const el=34*rad,az=14*rad,lam=Math.max(13,Math.min(19,W/44)),D=52,at=[0,0,0],eye=[Math.sin(az)*Math.cos(el)*D,-Math.cos(az)*Math.cos(el)*D,Math.sin(el)*D],f=nz(sub(at,eye)),s=nz(cr(f,[0,0,1])),u=cr(s,f),F=lam*D;
 // pinhole camera whose axis meets the board; the board is then shifted to the left edge of the text
 const px=ox+lam*1.2,py=H*.5,n=8,fa=170,X=(r,k,o)=>[2*F/k*r[0],2*F/k*r[1],2*F/k*r[2],-2*F/k*dt(r,eye)],row0=X(s,W),row1=X(u,H),w=[f[0],f[1],f[2],-dt(f,eye)],cx=2*px/W-1,cy=1-2*py/H,a=(fa+n)/(fa-n),b=-2*fa*n/(fa-n),M=[row0.map((v,i)=>v+cx*w[i]),row1.map((v,i)=>v+cy*w[i]),w.map((v,i)=>a*v+(i===3?b:0)),w],m=new Float32Array(16);M.forEach((r,i)=>r.forEach((v,j)=>m[j*4+i]=v));
 const to=(x,y,z)=>{const q=M.map(r=>r[0]*x+r[1]*y+r[2]*z+r[3]);return[(q[0]/q[3]+1)*W/2,(1-q[1]/q[3])*H/2]};
@@ -225,7 +225,7 @@ gl.bindVertexArray(null);tfb=buf(gl.ARRAY_BUFFER,nx*ny*24,gl.DYNAMIC_COPY);gl.bi
 vaoB=gl.createVertexArray();gl.bindVertexArray(vaoB);gl.bindBuffer(gl.ARRAY_BUFFER,bp);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ARRAY_BUFFER,tfb);['c','cx','cy'].forEach((k,i)=>{const l=gl.getAttribLocation(B.p,k);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,24,i*8)});bi=buf(gl.ELEMENT_ARRAY_BUFFER,I);gl.bindVertexArray(null);gl.bindBuffer(gl.ARRAY_BUFFER,null);
 g={W,H,ox,c,n:nx*ny,ni:I.length,lim:[xm,-y0,y1]};solve()}
 // where the line towards each interferer leaves the picture
-const reach=t=>{let r=6;for(;r<46;r+=.5){const[x,y]=g.c.to(r*Math.cos(t),r*Math.sin(t),0);if(x>g.W-(g.W<700?104:130)||y<30||y>g.H-30)break}return r-.5};
+const reach=t=>{let r=6;for(;r<46;r+=.5){const[x,y]=g.c.to(r*Math.cos(t),r*Math.sin(t),0);if(x>g.W-(g.W<700?92:110)||y<22||y>g.H-24)break}return r-.5};
 function solve(){const pos=jam.map(j=>{const t=j*rad,r=reach(t);return[r*Math.cos(t),r*Math.sin(t),t,r]}),sv=(x,y)=>Array.from({length:N},(_,i)=>{const r=Math.hypot(x,y-(i-7.5)*.5),f=2*Math.PI*r,a=1/Math.sqrt(r);return[a*Math.cos(f),a*Math.sin(f)]}),ip=(u,v)=>u.reduce((s,[a,b],i)=>[s[0]+a*v[i][0]+b*v[i][1],s[1]+a*v[i][1]-b*v[i][0]],[0,0]),cut=(v,b,k)=>v.map(([x,y],i)=>[x-k[0]*b[i][0]+k[1]*b[i][1],y-k[0]*b[i][1]-k[1]*b[i][0]]);
 const S=[];for(const[,,t,r]of pos)for(const[k,d]of[[1,0],[.62,0],[1,2.2*rad],[1,-2.2*rad]]){let v=sv(r*k*Math.cos(t+d),r*k*Math.sin(t+d));for(const b of S)v=cut(v,b,ip(b,v));const m=Math.sqrt(ip(v,v)[0]);if(m>1e-3)S.push(v.map(([x,y])=>[x/m,y/m]))}
 let w=Array.from({length:N},(_,i)=>[.45+.55*Math.cos((i-7.5)/8*Math.PI/2),0]);for(const b of S)w=cut(w,b,ip(b,w));const R=34,v=sv(R,0),z=ip(v,w),ref=Math.hypot(...z)*Math.sqrt(R);
